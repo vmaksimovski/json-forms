@@ -1,0 +1,10 @@
+[project]
+name = "fraud-sdui-server"
+version = "0.1.0"
+description = "Server-driven UI flow server — compiles YAML flow DSL to JSON Schema + UI schema"
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pyyaml>=6",
+]

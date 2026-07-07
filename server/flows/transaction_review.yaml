@@ -1,0 +1,41 @@
+# Discriminated union, SAME PAGE. "Is this fraudulent?" branches to two different field sets,
+# each required only when its branch is chosen (declarative if/then — a hidden field never
+# blocks submit).
+id: transaction_review
+title: Review a flagged transaction
+description: Confirm whether this charge is fraudulent. The follow-up questions change based on your answer.
+submit_label: Submit review
+fields:
+  - name: is_fraud
+    type: choice
+    label: Is this transaction fraudulent?
+    options: ["No — it's legitimate", "Yes — it's fraud"]
+    required: true
+
+  # --- fraud branch ---
+  - name: fraud_type
+    type: choice
+    label: What kind of fraud?
+    options: [Card testing, Account takeover, Stolen card, Friendly fraud, Other]
+    show_if: { field: is_fraud, equals: "Yes — it's fraud" }
+    required: true
+  - name: discovered
+    type: long_text
+    label: How was this discovered?
+    placeholder: e.g. Cardholder reported the charge; merchant is unknown to them.
+    min_length: 20
+    show_if: { field: is_fraud, equals: "Yes — it's fraud" }
+    required: true
+  - name: evidence
+    type: documents
+    label: Upload supporting evidence
+    min_items: 1
+    show_if: { field: is_fraud, equals: "Yes — it's fraud" }
+    required: true
+
+  # --- legitimate branch ---
+  - name: confirm_legit
+    type: attestation
+    label: I confirm this charge is legitimate and authorized by my company.
+    show_if: { field: is_fraud, equals: "No — it's legitimate" }
+    required: true

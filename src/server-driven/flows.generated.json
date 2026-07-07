@@ -1,0 +1,724 @@
+{
+  "kyb_review": {
+    "id": "kyb_review",
+    "title": "Business verification",
+    "description": "A few details to verify your business for compliance review.",
+    "submitLabel": "Submit for review",
+    "dataSchema": {
+      "type": "object",
+      "properties": {
+        "legal_name": {
+          "title": "Legal business name",
+          "type": "string",
+          "minLength": 2
+        },
+        "entity_type": {
+          "title": "Entity type",
+          "type": "string",
+          "enum": [
+            "LLC",
+            "C-Corp",
+            "S-Corp",
+            "Sole proprietor",
+            "Partnership"
+          ]
+        },
+        "ein": {
+          "title": "EIN (employer identification number)",
+          "type": "string"
+        },
+        "formation_docs": {
+          "title": "Upload formation documents",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "ubo_attest": {
+          "title": "I confirm all beneficial owners (25%+) are disclosed.",
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "legal_name",
+        "entity_type",
+        "ein",
+        "formation_docs",
+        "ubo_attest"
+      ]
+    },
+    "uiSchema": {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/legal_name",
+          "options": {
+            "minLength": 2
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/entity_type",
+          "options": {
+            "control": "choice"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/ein"
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/formation_docs",
+          "options": {
+            "control": "documents",
+            "minItems": 1
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/ubo_attest",
+          "options": {
+            "control": "attestation"
+          }
+        }
+      ]
+    },
+    "rjsfUiSchema": {
+      "entity_type": {
+        "ui:widget": "radio"
+      },
+      "formation_docs": {
+        "ui:field": "fileUpload"
+      },
+      "ubo_attest": {
+        "ui:widget": "checkbox"
+      },
+      "ui:order": [
+        "legal_name",
+        "entity_type",
+        "ein",
+        "formation_docs",
+        "ubo_attest"
+      ]
+    }
+  },
+  "linkedin_intake": {
+    "id": "linkedin_intake",
+    "title": "Tell us about your network",
+    "description": null,
+    "submitLabel": "Submit",
+    "dataSchema": {
+      "type": "object",
+      "properties": {
+        "full_name": {
+          "title": "Full name",
+          "type": "string",
+          "minLength": 2
+        },
+        "linkedin_url": {
+          "title": "LinkedIn profile URL",
+          "type": "string",
+          "pattern": "^(https?://)?(www\\.)?linkedin\\.com/in/[A-Za-z0-9_-]+/?$"
+        },
+        "connections": {
+          "title": "Approximate connections",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "default": 0
+        },
+        "documents": {
+          "title": "Supporting documents",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "opt_in": {
+          "title": "Receive updates from us on LinkedIn",
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "required": [
+        "full_name",
+        "linkedin_url",
+        "documents"
+      ]
+    },
+    "uiSchema": {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/full_name",
+          "options": {
+            "minLength": 2
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/linkedin_url",
+          "options": {
+            "placeholder": "https://www.linkedin.com/in/jane-doe"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/connections",
+          "options": {
+            "control": "tier",
+            "tiers": [
+              "<500",
+              "500–1K",
+              "1K–5K",
+              "5K–10K",
+              "10K+"
+            ]
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/documents",
+          "options": {
+            "control": "documents",
+            "minItems": 1
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/opt_in",
+          "options": {
+            "toggle": true
+          }
+        }
+      ]
+    },
+    "rjsfUiSchema": {
+      "linkedin_url": {
+        "ui:placeholder": "https://www.linkedin.com/in/jane-doe"
+      },
+      "connections": {
+        "ui:widget": "tierSlider"
+      },
+      "documents": {
+        "ui:field": "fileUpload"
+      },
+      "opt_in": {
+        "ui:widget": "switch"
+      },
+      "ui:order": [
+        "full_name",
+        "linkedin_url",
+        "connections",
+        "documents",
+        "opt_in"
+      ]
+    }
+  },
+  "transaction_review": {
+    "id": "transaction_review",
+    "title": "Review a flagged transaction",
+    "description": "Confirm whether this charge is fraudulent. The follow-up questions change based on your answer.",
+    "submitLabel": "Submit review",
+    "dataSchema": {
+      "type": "object",
+      "properties": {
+        "is_fraud": {
+          "title": "Is this transaction fraudulent?",
+          "type": "string",
+          "enum": [
+            "No — it's legitimate",
+            "Yes — it's fraud"
+          ]
+        },
+        "fraud_type": {
+          "title": "What kind of fraud?",
+          "type": "string",
+          "enum": [
+            "Card testing",
+            "Account takeover",
+            "Stolen card",
+            "Friendly fraud",
+            "Other"
+          ]
+        },
+        "discovered": {
+          "title": "How was this discovered?",
+          "type": "string"
+        },
+        "evidence": {
+          "title": "Upload supporting evidence",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confirm_legit": {
+          "title": "I confirm this charge is legitimate and authorized by my company.",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "is_fraud"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "is_fraud": {
+                "const": "Yes — it's fraud"
+              }
+            },
+            "required": [
+              "is_fraud"
+            ]
+          },
+          "then": {
+            "required": [
+              "fraud_type",
+              "discovered",
+              "evidence"
+            ],
+            "properties": {
+              "discovered": {
+                "minLength": 20
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "is_fraud": {
+                "const": "No — it's legitimate"
+              }
+            },
+            "required": [
+              "is_fraud"
+            ]
+          },
+          "then": {
+            "required": [
+              "confirm_legit"
+            ],
+            "properties": {
+              "confirm_legit": {
+                "const": true
+              }
+            }
+          }
+        }
+      ]
+    },
+    "uiSchema": {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/is_fraud",
+          "options": {
+            "control": "choice"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/fraud_type",
+          "options": {
+            "control": "choice"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/is_fraud",
+              "schema": {
+                "const": "Yes — it's fraud"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/discovered",
+          "options": {
+            "minLength": 20,
+            "control": "multiline",
+            "placeholder": "e.g. Cardholder reported the charge; merchant is unknown to them."
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/is_fraud",
+              "schema": {
+                "const": "Yes — it's fraud"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/evidence",
+          "options": {
+            "control": "documents",
+            "minItems": 1
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/is_fraud",
+              "schema": {
+                "const": "Yes — it's fraud"
+              }
+            }
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/confirm_legit",
+          "options": {
+            "control": "attestation"
+          },
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/is_fraud",
+              "schema": {
+                "const": "No — it's legitimate"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "rjsfUiSchema": {
+      "is_fraud": {
+        "ui:widget": "radio"
+      },
+      "fraud_type": {
+        "ui:widget": "radio"
+      },
+      "discovered": {
+        "ui:widget": "textarea"
+      },
+      "evidence": {
+        "ui:field": "fileUpload"
+      },
+      "confirm_legit": {
+        "ui:widget": "checkbox"
+      },
+      "ui:order": [
+        "is_fraud",
+        "fraud_type",
+        "discovered",
+        "evidence",
+        "confirm_legit"
+      ]
+    }
+  },
+  "transaction_review_wizard": {
+    "id": "transaction_review_wizard",
+    "title": "Review a flagged transaction — stepper",
+    "description": "The same discriminated union as a multi-step wizard. The Investigation step is skipped for legitimate charges.",
+    "submitLabel": "Submit review",
+    "dataSchema": {
+      "type": "object",
+      "properties": {
+        "is_fraud": {
+          "title": "Is this transaction fraudulent?",
+          "type": "string",
+          "enum": [
+            "No — it's legitimate",
+            "Yes — it's fraud"
+          ]
+        },
+        "fraud_type": {
+          "title": "What kind of fraud?",
+          "type": "string",
+          "enum": [
+            "Card testing",
+            "Account takeover",
+            "Stolen card",
+            "Friendly fraud",
+            "Other"
+          ]
+        },
+        "discovered": {
+          "title": "How was this discovered?",
+          "type": "string"
+        },
+        "evidence": {
+          "title": "Upload supporting evidence",
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confirm": {
+          "title": "I confirm the information above is accurate to the best of my knowledge.",
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "is_fraud",
+        "confirm"
+      ],
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "is_fraud": {
+                "const": "Yes — it's fraud"
+              }
+            },
+            "required": [
+              "is_fraud"
+            ]
+          },
+          "then": {
+            "required": [
+              "fraud_type",
+              "discovered",
+              "evidence"
+            ],
+            "properties": {
+              "discovered": {
+                "minLength": 20
+              },
+              "evidence": {
+                "minItems": 1
+              }
+            }
+          }
+        }
+      ]
+    },
+    "uiSchema": {
+      "type": "Categorization",
+      "options": {
+        "variant": "stepper"
+      },
+      "elements": [
+        {
+          "type": "Category",
+          "label": "Assessment",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/is_fraud",
+              "options": {
+                "control": "choice"
+              }
+            }
+          ]
+        },
+        {
+          "type": "Category",
+          "label": "Investigation",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/fraud_type",
+              "options": {
+                "control": "choice"
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/discovered",
+              "options": {
+                "minLength": 20,
+                "control": "multiline"
+              }
+            },
+            {
+              "type": "Control",
+              "scope": "#/properties/evidence",
+              "options": {
+                "control": "documents",
+                "minItems": 1
+              }
+            }
+          ],
+          "rule": {
+            "effect": "SHOW",
+            "condition": {
+              "scope": "#/properties/is_fraud",
+              "schema": {
+                "const": "Yes — it's fraud"
+              }
+            }
+          }
+        },
+        {
+          "type": "Category",
+          "label": "Confirm",
+          "elements": [
+            {
+              "type": "Control",
+              "scope": "#/properties/confirm",
+              "options": {
+                "control": "attestation"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "rjsfUiSchema": {
+      "is_fraud": {
+        "ui:widget": "radio"
+      },
+      "fraud_type": {
+        "ui:widget": "radio"
+      },
+      "discovered": {
+        "ui:widget": "textarea"
+      },
+      "evidence": {
+        "ui:field": "fileUpload"
+      },
+      "confirm": {
+        "ui:widget": "checkbox"
+      },
+      "ui:order": [
+        "is_fraud",
+        "fraud_type",
+        "discovered",
+        "evidence",
+        "confirm"
+      ]
+    }
+  },
+  "unusual_spend": {
+    "id": "unusual_spend",
+    "title": "Verify a flagged charge to unlock your card",
+    "description": "We paused a charge that looked unusual. Confirm a few details and we'll unlock your card.",
+    "submitLabel": "Unlock my card",
+    "dataSchema": {
+      "type": "object",
+      "properties": {
+        "recognize": {
+          "title": "Do you recognize this charge?",
+          "type": "string",
+          "enum": [
+            "Yes — it's mine",
+            "No — I don't recognize it"
+          ]
+        },
+        "purpose": {
+          "title": "What was the business purpose?",
+          "type": "string",
+          "minLength": 20
+        },
+        "receipts": {
+          "title": "Upload receipts or invoices",
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "expected_monthly": {
+          "title": "Expected monthly spend with this merchant",
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3,
+          "default": 0
+        },
+        "attestation": {
+          "title": "I attest this charge is legitimate and authorized by my company.",
+          "type": "boolean",
+          "const": true
+        }
+      },
+      "required": [
+        "recognize",
+        "purpose",
+        "receipts",
+        "attestation"
+      ]
+    },
+    "uiSchema": {
+      "type": "VerticalLayout",
+      "elements": [
+        {
+          "type": "Control",
+          "scope": "#/properties/recognize",
+          "options": {
+            "control": "choice"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/purpose",
+          "options": {
+            "minLength": 20,
+            "control": "multiline",
+            "placeholder": "e.g. Annual SaaS renewal for the data team"
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/receipts",
+          "options": {
+            "control": "documents",
+            "minItems": 1
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/expected_monthly",
+          "options": {
+            "control": "tier",
+            "tiers": [
+              "<$1K",
+              "$1K–5K",
+              "$5K–25K",
+              "$25K+"
+            ]
+          }
+        },
+        {
+          "type": "Control",
+          "scope": "#/properties/attestation",
+          "options": {
+            "control": "attestation"
+          }
+        }
+      ]
+    },
+    "rjsfUiSchema": {
+      "recognize": {
+        "ui:widget": "radio"
+      },
+      "purpose": {
+        "ui:widget": "textarea"
+      },
+      "receipts": {
+        "ui:field": "fileUpload"
+      },
+      "expected_monthly": {
+        "ui:widget": "tierSlider"
+      },
+      "attestation": {
+        "ui:widget": "checkbox"
+      },
+      "ui:order": [
+        "recognize",
+        "purpose",
+        "receipts",
+        "expected_monthly",
+        "attestation"
+      ]
+    }
+  }
+}

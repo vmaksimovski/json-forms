@@ -1,0 +1,33 @@
+# A second flow — added later, purely as another YAML file. Zero code changed to ship it.
+id: kyb_review
+title: Business verification
+description: A few details to verify your business for compliance review.
+submit_label: Submit for review
+fields:
+  - name: legal_name
+    type: short_text
+    label: Legal business name
+    min_length: 2
+    required: true
+
+  - name: entity_type
+    type: choice
+    label: Entity type
+    options: ["LLC", "C-Corp", "S-Corp", "Sole proprietor", "Partnership"]
+    required: true
+
+  - name: ein
+    type: short_text
+    label: EIN (employer identification number)
+    required: true
+
+  - name: formation_docs
+    type: documents
+    label: Upload formation documents
+    min_items: 1
+    required: true
+
+  - name: ubo_attest
+    type: attestation
+    label: I confirm all beneficial owners (25%+) are disclosed.
+    required: true

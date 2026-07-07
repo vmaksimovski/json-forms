@@ -1,0 +1,32 @@
+# The original LinkedIn form, now expressed as a flow file too — to show every flow is just data.
+id: linkedin_intake
+title: Tell us about your network
+submit_label: Submit
+fields:
+  - name: full_name
+    type: short_text
+    label: Full name
+    min_length: 2
+    required: true
+
+  - name: linkedin_url
+    type: short_text
+    label: LinkedIn profile URL
+    placeholder: https://www.linkedin.com/in/jane-doe
+    pattern: '^(https?://)?(www\.)?linkedin\.com/in/[A-Za-z0-9_-]+/?$'
+    required: true
+
+  - name: connections
+    type: tier
+    label: Approximate connections
+    tiers: ["<500", "500–1K", "1K–5K", "5K–10K", "10K+"]
+
+  - name: documents
+    type: documents
+    label: Supporting documents
+    min_items: 1
+    required: true
+
+  - name: opt_in
+    type: toggle
+    label: Receive updates from us on LinkedIn

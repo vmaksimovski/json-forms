@@ -1,0 +1,35 @@
+# A fraud self-unlock flow. This whole file is what a fraud-strategist writes to ship a
+# new flow — no React, no Python. The server compiles it to JSON Schema + UI schema.
+id: unusual_spend
+title: Verify a flagged charge to unlock your card
+description: We paused a charge that looked unusual. Confirm a few details and we'll unlock your card.
+submit_label: Unlock my card
+fields:
+  - name: recognize
+    type: choice
+    label: Do you recognize this charge?
+    options: ["Yes — it's mine", "No — I don't recognize it"]
+    required: true
+
+  - name: purpose
+    type: long_text
+    label: What was the business purpose?
+    placeholder: e.g. Annual SaaS renewal for the data team
+    min_length: 20
+    required: true
+
+  - name: receipts
+    type: documents
+    label: Upload receipts or invoices
+    min_items: 1
+    required: true
+
+  - name: expected_monthly
+    type: tier
+    label: Expected monthly spend with this merchant
+    tiers: ["<$1K", "$1K–5K", "$5K–25K", "$25K+"]
+
+  - name: attestation
+    type: attestation
+    label: I attest this charge is legitimate and authorized by my company.
+    required: true

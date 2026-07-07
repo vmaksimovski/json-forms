@@ -1,0 +1,40 @@
+# Same branching, DIFFERENT PAGE. A Categorization stepper: the Investigation step only
+# appears (and is only required) when the charge is marked fraud.
+id: transaction_review_wizard
+title: Review a flagged transaction — stepper
+description: The same discriminated union as a multi-step wizard. The Investigation step is skipped for legitimate charges.
+submit_label: Submit review
+steps:
+  - title: Assessment
+    fields:
+      - name: is_fraud
+        type: choice
+        label: Is this transaction fraudulent?
+        options: ["No — it's legitimate", "Yes — it's fraud"]
+        required: true
+
+  - title: Investigation
+    show_if: { field: is_fraud, equals: "Yes — it's fraud" }
+    fields:
+      - name: fraud_type
+        type: choice
+        label: What kind of fraud?
+        options: [Card testing, Account takeover, Stolen card, Friendly fraud, Other]
+        required: true
+      - name: discovered
+        type: long_text
+        label: How was this discovered?
+        min_length: 20
+        required: true
+      - name: evidence
+        type: documents
+        label: Upload supporting evidence
+        min_items: 1
+        required: true
+
+  - title: Confirm
+    fields:
+      - name: confirm
+        type: attestation
+        label: I confirm the information above is accurate to the best of my knowledge.
+        required: true
